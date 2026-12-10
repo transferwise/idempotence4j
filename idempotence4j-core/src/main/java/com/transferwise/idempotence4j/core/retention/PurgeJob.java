@@ -38,7 +38,7 @@ public class PurgeJob extends RecurringTask<Void> {
     public void executeRecurringly(TaskInstance<Void> taskInstance, ExecutionContext executionContext) {
         log.info("Running IdempotentAction purge job");
         Instant olderThan = LocalDate.now(ClockKeeper.get())
-            .minusDays(retentionPeriod.getDays())
+            .minus(retentionPeriod)
             .atStartOfDay()
             .toInstant(ZoneOffset.UTC);
 
